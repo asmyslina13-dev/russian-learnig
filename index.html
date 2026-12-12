@@ -1,138 +1,432 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Учимся с интересом — Русский язык</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Имя существительное — тренажёр</title>
 
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f3ff;
-      color: #29243b;
-    }
+<style>
+* { box-sizing: border-box; }
 
-    header {
-      background: #6c63b5;
-      color: white;
-      text-align: center;
-      padding: 35px 15px;
-    }
+body {
+  margin: 0;
+  padding: 18px;
+  font-family: Arial, sans-serif;
+  background: #f5f3ff;
+  color: #302b43;
+}
 
-    header h1 {
-      margin: 0;
-      font-size: 30px;
-    }
+.container {
+  max-width: 650px;
+  margin: 20px auto;
+  padding: 22px;
+  background: white;
+  border-radius: 22px;
+  box-shadow: 0 5px 25px #00000010;
+}
 
-    header p {
-      font-size: 16px;
-    }
+header {
+  background: #6c63b5;
+  color: white;
+  padding: 24px;
+  border-radius: 16px;
+  text-align: center;
+}
 
-    main {
-      max-width: 850px;
-      margin: 30px auto;
-      padding: 15px;
-    }
+header h1 { margin: 0 0 8px; }
 
-    .welcome {
-      text-align: center;
-      margin-bottom: 30px;
-    }
+.info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 22px 0 12px;
+  font-weight: bold;
+}
 
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 15px;
-    }
+.progress {
+  height: 10px;
+  background: #eeeaf8;
+  border-radius: 10px;
+  overflow: hidden;
+}
 
-    .card {
-      background: white;
-      padding: 22px;
-      border-radius: 18px;
-      text-align: center;
-      box-shadow: 0 3px 12px #00000010;
-    }
+#bar {
+  height: 100%;
+  width: 0%;
+  background: #6c63b5;
+  transition: width .3s;
+}
 
-    .card .emoji {
-      font-size: 38px;
-    }
+.question {
+  text-align: center;
+  margin: 28px 0;
+}
 
-    button {
-      background: #6c63b5;
-      color: white;
-      border: none;
-      padding: 13px 22px;
-      border-radius: 12px;
-      font-size: 16px;
-      cursor: pointer;
-    }
+#topic {
+  color: #887dbb;
+  font-weight: bold;
+  font-size: 14px;
+}
 
-    button:hover {
-      background: #51489b;
-    }
+#word {
+  font-size: 30px;
+  font-weight: bold;
+  color: #6c63b5;
+  margin: 24px 0;
+}
 
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #777;
-    }
-  </style>
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.answer {
+  padding: 16px 10px;
+  border: 2px solid #e5e0f4;
+  background: white;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.answer:hover:not(:disabled) {
+  background: #f0edff;
+}
+
+.answer:disabled { cursor: default; }
+
+.correct {
+  background: #d9f5df;
+  border-color: #45a663;
+}
+
+.wrong {
+  background: #ffe1e1;
+  border-color: #df6666;
+}
+
+#feedback {
+  min-height: 55px;
+  text-align: center;
+  margin: 18px 0;
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+button.main {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 12px;
+  background: #6c63b5;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+button:disabled { opacity: .5; }
+
+#result {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.hidden { display: none; }
+
+.back {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  color: #6c63b5;
+}
+
+@media(max-width: 420px) {
+  .container { padding: 16px; }
+  .answers { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>📚 Учимся с интересом!</h1>
-    <p>Моя маленькая школа русского языка</p>
-  </header>
+<div class="container">
 
-  <main>
+<header>
+  <h1>📚 Имя существительное</h1>
+  <p>Учимся, играем, проверяем знания!</p>
+  <small>Тренажёр для 3 класса</small>
+</header>
 
-    <section class="welcome">
-      <h2>Привет, юный исследователь! 🌟</h2>
-      <p>
-        Здесь тебя ждут интересные задания,
-        игры и новые открытия.
-      </p>
-      <button onclick="alert('Добро пожаловать на занятия!')">
-        Начать обучение
-      </button>
-    </section>
+<div id="game">
 
-    <section class="cards">
+  <div class="info">
+    <span id="counter">Вопрос 1 из 10</span>
+    <span id="score">Баллы: 0</span>
+  </div>
 
-      <div class="card">
-        <div class="emoji">✏️</div>
-        <h3>Орфография</h3>
-        <p>Учимся писать слова без ошибок.</p>
-      </div>
+  <div class="progress">
+    <div id="bar"></div>
+  </div>
 
-      <div class="card">
-        <div class="emoji">📖</div>
-        <h3>Предложения</h3>
-        <p>Изучаем виды и строение предложений.</p>
-      </div>
+  <div class="question">
+    <div id="topic">ПОВТОРЯЕМ ПРАВИЛА</div>
+    <h2 id="question"></h2>
+    <div id="word"></div>
+  </div>
 
-      <div class="card">
-        <div class="emoji">🧩</div>
-        <h3>Части речи</h3>
-        <p>Знакомимся с именами существительными, глаголами и другими частями речи.</p>
-      </div>
+  <div class="answers" id="answers"></div>
 
-      <div class="card">
-        <div class="emoji">🏆</div>
-        <h3>Проверка знаний</h3>
-        <p>Выполняем задания и проверяем себя.</p>
-      </div>
+  <div id="feedback"></div>
 
-    </section>
+  <button class="main" id="next" disabled>
+    Следующее задание →
+  </button>
 
-  </main>
+</div>
 
-  <footer>
-    Создано с любовью к знаниям ❤️
-  </footer>
+<div id="result" class="hidden">
+  <div style="font-size:55px">🏆</div>
+  <h2>Тренировка завершена!</h2>
+  <h3 id="finalScore"></h3>
+  <p id="message"></p>
+  <button class="main" onclick="restart()">
+    Пройти ещё раз
+  </button>
+</div>
+
+<a class="back" href="index.html">← На главную</a>
+
+</div>
+
+<script>
+
+const questions = [
+  {
+    topic: "Задание 1. Значение существительного",
+    question: "Что обозначает имя существительное?",
+    word: "",
+    options: [
+      "Действие предмета",
+      "Предмет, лицо или явление",
+      "Признак предмета",
+      "Количество предметов"
+    ],
+    answer: "Предмет, лицо или явление",
+    explanation: "Существительное обозначает предмет и отвечает на вопросы кто? что?"
+  },
+  {
+    topic: "Задание 2. Вопросы",
+    question: "На какие вопросы отвечает имя существительное?",
+    word: "",
+    options: [
+      "Какой? Какая?",
+      "Что делает? Что сделал?",
+      "Кто? Что?",
+      "Сколько? Который?"
+    ],
+    answer: "Кто? Что?",
+    explanation: "Кто? — человек или животное. Что? — остальные предметы и явления."
+  },
+  {
+    topic: "Задание 3. Части речи",
+    question: "Найди имя существительное",
+    word: "",
+    options: ["Красивый", "Бежать", "Радость", "Быстро"],
+    answer: "Радость",
+    explanation: "Радость — существительное. Оно отвечает на вопрос что?"
+  },
+  {
+    topic: "Задание 4. Одушевлённость",
+    question: "Какое слово отвечает на вопрос КТО?",
+    word: "",
+    options: ["Парта", "Учитель", "Солнце", "Карандаш"],
+    answer: "Учитель",
+    explanation: "Учитель — одушевлённое существительное."
+  },
+  {
+    topic: "Задание 5. Род",
+    question: "Определи род существительного «карандаш»",
+    word: "Карандаш",
+    options: [
+      "Мужской род",
+      "Женский род",
+      "Средний род"
+    ],
+    answer: "Мужской род",
+    explanation: "Он мой — карандаш. Это мужской род."
+  },
+  {
+    topic: "Задание 6. Род",
+    question: "Найди существительное женского рода",
+    word: "",
+    options: ["Солнце", "Портфель", "Берёза", "Окно"],
+    answer: "Берёза",
+    explanation: "Она моя — берёза. Это женский род."
+  },
+  {
+    topic: "Задание 7. Род",
+    question: "Найди существительное среднего рода",
+    word: "",
+    options: ["Море", "Книга", "Мальчик", "Тетрадь"],
+    answer: "Море",
+    explanation: "Оно моё — море. Это средний род."
+  },
+  {
+    topic: "Задание 8. Число",
+    question: "В каком числе употреблено слово «деревья»?",
+    word: "Деревья",
+    options: [
+      "Единственное число",
+      "Множественное число"
+    ],
+    answer: "Множественное число",
+    explanation: "Деревья — это несколько предметов."
+  },
+  {
+    topic: "Задание 9. Собственные имена",
+    question: "Какое слово является именем собственным?",
+    word: "",
+    options: ["Город", "Река", "Бишкек", "Страна"],
+    answer: "Бишкек",
+    explanation: "Бишкек — название города. Имена собственные пишутся с большой буквы."
+  },
+  {
+    topic: "Задание 10. Повторение",
+    question: "Выбери правильное утверждение",
+    word: "",
+    options: [
+      "Существительное обозначает признак",
+      "Существительное отвечает на вопрос как?",
+      "Существительное обозначает предмет",
+      "Существительное обозначает действие"
+    ],
+    answer: "Существительное обозначает предмет",
+    explanation: "Верно! Ты повторил основные признаки имени существительного."
+  }
+];
+
+let current = 0;
+let points = 0;
+let answered = false;
+
+function showQuestion() {
+  answered = false;
+  const q = questions[current];
+
+  document.getElementById("counter").textContent =
+    `Вопрос ${current + 1} из ${questions.length}`;
+
+  document.getElementById("score").textContent =
+    `Баллы: ${points}`;
+
+  document.getElementById("bar").style.width =
+    (current / questions.length * 100) + "%";
+
+  document.getElementById("topic").textContent = q.topic;
+  document.getElementById("question").textContent = q.question;
+  document.getElementById("word").textContent = q.word;
+
+  document.getElementById("feedback").textContent = "";
+
+  const area = document.getElementById("answers");
+  area.innerHTML = "";
+
+  const options = [...q.options].sort(
+    () => Math.random() - 0.5
+  );
+
+  options.forEach(option => {
+    const btn = document.createElement("button");
+    btn.className = "answer";
+    btn.textContent = option;
+    btn.onclick = () => checkAnswer(option, btn);
+    area.appendChild(btn);
+  });
+
+  const next = document.getElementById("next");
+  next.disabled = true;
+  next.textContent = current === questions.length - 1
+    ? "Посмотреть результат"
+    : "Следующее задание →";
+}
+
+function checkAnswer(option, button) {
+  if (answered) return;
+  answered = true;
+
+  const q = questions[current];
+
+  document.querySelectorAll(".answer").forEach(btn => {
+    btn.disabled = true;
+
+    if (btn.textContent === q.answer) {
+      btn.classList.add("correct");
+    }
+  });
+
+  if (option === q.answer) {
+    points++;
+    document.getElementById("feedback").textContent =
+      "🌟 Правильно! " + q.explanation;
+  } else {
+    button.classList.add("wrong");
+    document.getElementById("feedback").textContent =
+      "Попробуй запомнить! " + q.explanation;
+  }
+
+  document.getElementById("score").textContent =
+    `Баллы: ${points}`;
+
+  document.getElementById("next").disabled = false;
+}
+
+document.getElementById("next").onclick = () => {
+  current++;
+
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+    finish();
+  }
+};
+
+function finish() {
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+  document.getElementById("bar").style.width = "100%";
+
+  document.getElementById("finalScore").textContent =
+    `Твой результат: ${points} из 10`;
+
+  let message;
+
+  if (points === 10) {
+    message = "Превосходно! Ты отлично знаешь имя существительное!";
+  } else if (points >= 8) {
+    message = "Отличная работа! Продолжай в том же духе!";
+  } else if (points >= 5) {
+    message = "Хорошо! Повтори правила и попробуй снова.";
+  } else {
+    message = "Не расстраивайся! Повтори материал и тренируйся.";
+  }
+
+  document.getElementById("message").textContent = message;
+}
+
+function restart() {
+  current = 0;
+  points = 0;
+
+  document.getElementById("game").classList.remove("hidden");
+  document.getElementById("result").classList.add("hidden");
+
+  showQuestion();
+}
+
+showQuestion();
+
+</script>
 
 </body>
 </html>
