@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Учимся с интересом — Русский язык</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f3ff;
+      color: #29243b;
+    }
+
+    header {
+      background: #6c63b5;
+      color: white;
+      text-align: center;
+      padding: 35px 15px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+    }
+
+    header p {
+      font-size: 16px;
+    }
+
+    main {
+      max-width: 850px;
+      margin: 30px auto;
+      padding: 15px;
+    }
+
+    .welcome {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 3px 12px #00000010;
+    }
+
+    .card .emoji {
+      font-size: 38px;
+    }
+
+    button {
+      background: #6c63b5;
+      color: white;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #51489b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #777;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>📚 Учимся с интересом!</h1>
+    <p>Моя маленькая школа русского языка</p>
+  </header>
+
+  <main>
+
+    <section class="welcome">
+      <h2>Привет, юный исследователь! 🌟</h2>
+      <p>
+        Здесь тебя ждут интересные задания,
+        игры и новые открытия.
+      </p>
+      <button onclick="alert('Добро пожаловать на занятия!')">
+        Начать обучение
+      </button>
+    </section>
+
+    <section class="cards">
+
+      <div class="card">
+        <div class="emoji">✏️</div>
+        <h3>Орфография</h3>
+        <p>Учимся писать слова без ошибок.</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">📖</div>
+        <h3>Предложения</h3>
+        <p>Изучаем виды и строение предложений.</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">🧩</div>
+        <h3>Части речи</h3>
+        <p>Знакомимся с именами существительными, глаголами и другими частями речи.</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">🏆</div>
+        <h3>Проверка знаний</h3>
+        <p>Выполняем задания и проверяем себя.</p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    Создано с любовью к знаниям ❤️
+  </footer>
+
+</body>
+</html>
